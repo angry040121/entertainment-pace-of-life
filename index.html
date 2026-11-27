@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你适合什么样的生活节奏</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#f2f7f7; --paper:#fafdfc; --card:#ffffff;
+  --ink:#283333; --soft:#586666; --faint:#98a6a4;
+  --teal:#6aa8a0; --teal-deep:#427d76; --teal-soft:#e2f0ee;
+  --sand:#c9b88a; --sand-soft:#f3eee0;
+  --line:#dfeaea; --radius:24px; --shadow:0 12px 34px rgba(70,120,115,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1100px 680px at 85% -10%, rgba(201,184,138,.16), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(106,168,160,.16), transparent 55%),
+    var(--bg);
+  color:var(--ink); min-height:100vh; line-height:1.6;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+.view{display:none;animation:fadeIn .45s ease both;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+#home{min-height:100vh;padding:40px 0;}
+#home.active{display:flex;flex-direction:column;justify-content:center;}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 30px 34px;position:relative;overflow:hidden;}
+.hero .blob{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(10px);opacity:.5;}
+.hero .blob.b1{background:var(--teal-soft);top:-60px;right:-50px;}
+.hero .blob.b2{background:var(--sand-soft);bottom:-70px;left:-60px;}
+.hero .inner{position:relative;}
+.hero .kicker{letter-spacing:.3em;font-size:12px;color:var(--sand);margin-bottom:18px;}
+.hero h1{font-weight:900;font-size:30px;line-height:1.4;margin-bottom:16px;}
+.hero h1 .hl{color:var(--teal-deep);}
+.hero p.desc{color:var(--soft);font-size:15px;margin-bottom:26px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+.tag{font-size:13px;color:var(--teal-deep);background:var(--teal-soft);border-radius:999px;padding:6px 14px;}
+.meta-row{display:flex;gap:18px;padding:16px 0 26px;border-top:1px dashed var(--line);}
+.meta-row .m{flex:1;text-align:center;}
+.meta-row .m b{display:block;font-size:22px;color:var(--teal-deep);}
+.meta-row .m span{font-size:12px;color:var(--faint);}
+.btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.14em;color:#fff;background:linear-gradient(135deg,var(--teal),var(--teal-deep));padding:17px 20px;border-radius:18px;box-shadow:0 12px 24px rgba(66,125,118,.3);transition:transform .18s ease,box-shadow .18s ease;}
+.btn:active{transform:translateY(2px);}
+.btn.ghost{background:transparent;color:var(--teal-deep);border:1.5px solid var(--teal);box-shadow:none;margin-top:14px;}
+.disclaimer{margin-top:22px;text-align:center;font-size:12px;color:var(--faint);}
+
+#quiz{padding:28px 0 40px;}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.quiz-head .step{font-size:14px;color:var(--soft);white-space:nowrap;font-weight:500;}
+.progress{flex:1;height:9px;background:#e0ecea;border-radius:999px;overflow:hidden;}
+.progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sand),var(--teal));transition:width .4s ease;}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px 24px;margin-top:10px;}
+.q-index{font-size:12px;letter-spacing:.25em;color:var(--sand);margin-bottom:12px;}
+.q-title{font-size:21px;font-weight:700;line-height:1.55;margin-bottom:24px;}
+.opts{display:flex;flex-direction:column;gap:14px;}
+.opt{display:flex;gap:14px;align-items:flex-start;cursor:pointer;border:1.5px solid var(--line);border-radius:18px;padding:16px;background:var(--paper);transition:all .18s ease;}
+.opt:hover{border-color:var(--teal);}
+.opt .badge{flex:0 0 30px;height:30px;border-radius:10px;background:#e6f0ee;color:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+.opt .txt{font-size:15.5px;color:var(--ink);}
+.opt.selected{border-color:var(--teal);background:var(--teal-soft);}
+.opt.selected .badge{background:var(--teal);color:#fff;}
+.quiz-foot{display:flex;gap:12px;margin-top:22px;}
+.quiz-foot .btn{flex:1;}
+.btn-back{flex:0 0 48px;border:1.5px solid var(--line);background:var(--card);border-radius:18px;color:var(--soft);font-size:18px;cursor:pointer;}
+.q-card.enter{animation:qIn .38s ease both;}
+@keyframes qIn{from{opacity:0;transform:translateX(26px);}to{opacity:1;transform:translateX(0);}}
+
+#result{padding:30px 0 50px;}
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;}
+.result-banner{padding:40px 26px 30px;text-align:center;color:#fff;}
+.result-banner .r-kicker{letter-spacing:.28em;font-size:12px;opacity:.9;margin-bottom:14px;}
+.result-banner .r-avatar{width:84px;height:84px;margin:0 auto 16px;border-radius:28px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;}
+.result-banner .r-name{font-size:28px;font-weight:900;letter-spacing:.06em;}
+.result-banner .r-cat{margin-top:8px;font-size:14px;opacity:.92;}
+.r-quote{margin:0 26px;padding:22px 20px;background:var(--sand-soft);border-left:3px solid var(--sand);border-radius:0 16px 16px 0;font-size:17px;font-weight:500;color:var(--ink);margin-top:24px;}
+.r-body{padding:26px 26px 10px;}
+.r-block{margin-bottom:24px;}
+.r-block h3{font-size:16px;color:var(--teal-deep);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.r-block h3::before{content:"";width:8px;height:8px;background:var(--sand);border-radius:3px;transform:rotate(45deg);}
+.r-block p{font-size:15px;color:var(--soft);}
+.trait-list{display:flex;flex-wrap:wrap;gap:10px;}
+.trait-list span{background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:7px 14px;font-size:13.5px;}
+.egg{background:var(--paper);border:1px dashed var(--sand);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--sand);}
+.bars{display:flex;flex-direction:column;gap:12px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-row .bl{flex:0 0 70px;font-size:13px;color:var(--soft);}
+.bar-row .bt{flex:1;height:9px;background:#e4eeec;border-radius:999px;overflow:hidden;}
+.bar-row .bt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sand),var(--teal));}
+.bar-row .bv{flex:0 0 30px;text-align:right;font-size:12px;color:var(--faint);}
+.r-note{font-size:12px;color:var(--faint);margin-top:8px;}
+.result-actions{padding:0 26px 30px;}
+.share-tip{text-align:center;font-size:12px;color:var(--faint);margin:18px 0 0;}
+
+@media (max-width:480px){
+  .hero{padding:32px 22px 26px;}
+  .hero h1{font-size:25px;}
+  .q-card{padding:24px 18px 18px;}
+  .q-title{font-size:19px;}
+  .result-banner .r-name{font-size:24px;}
+  .r-body{padding:22px 20px 8px;}
+  .result-actions{padding:0 20px 26px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="inner">
+        <div class="kicker">作 息 与 生 活 方 式 测 算</div>
+        <h1>你适合<br>什么样的<span class="hl">生活节奏</span></h1>
+        <p class="desc">从精力高峰、日程安排、独处社交消耗、压力调节和做事快慢切入，看看哪种生活节奏最让你舒服自在。</p>
+        <div class="tag-row">
+          <span class="tag">早起自律</span><span class="tag">慢热松弛</span><span class="tag">高效冲刺</span>
+          <span class="tag">随性自由</span><span class="tag">规律安稳</span><span class="tag">社交热闹</span><span class="tag">深度专注</span>
+        </div>
+        <div class="meta-row">
+          <div class="m"><b>40</b><span>道情境选择题</span></div>
+          <div class="m"><b>7</b><span>类生活节奏</span></div>
+          <div class="m"><b>3</b><span>分钟左右</span></div>
+        </div>
+        <button type="button" class="btn" onclick="startQuiz()">开 始 测 试</button>
+        <p class="disclaimer">本测试为趣味生活方式参考，不构成健康、作息或职业建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="quiz-head">
+      <span class="step" id="stepText">1 / 40</span>
+      <div class="progress"><i id="barFill"></i></div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-index" id="qIndex">第 1 题</div>
+      <div class="q-title" id="qTitle"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="quiz-foot">
+      <button type="button" class="btn-back" id="btnBack" onclick="prevQ()">←</button>
+      <button type="button" class="btn" id="btnNext" onclick="nextQ()">下一题</button>
+    </div>
+  </section>
+
+  <section id="result" class="view">
+    <div class="result-card" id="resultCard"></div>
+    <div class="result-actions">
+      <button type="button" class="btn ghost" onclick="restart()">再 测 一 次</button>
+      <p class="share-tip">截图保存本页，看看你的适配生活节奏。</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const DIMS = {
+  early:  {label:"早起自律"},
+  slow:   {label:"慢热松弛"},
+  sprint: {label:"高效冲刺"},
+  free:   {label:"随性自由"},
+  steady: {label:"规律安稳"},
+  social: {label:"社交热闹"},
+  focus:  {label:"深度专注"}
+};
+
+const QUESTIONS = [
+  {q:"一天里，你精力最好的时段是？", options:[
+    {t:"清晨上午、头脑最清醒", d:"early"},
+    {t:"傍晚入夜、状态慢慢上来", d:"slow"},
+    {t:"截稿前的冲刺时段", d:"sprint"},
+    {t:"不固定、看当天心情", d:"free"}
+  ]},
+  {q:"早上刚醒来，你的状态更像？", options:[
+    {t:"作息稳定、到点就起", d:"steady"},
+    {t:"约人见面、靠互动叫醒", d:"social"},
+    {t:"沉入手头事、暂时隔绝外界", d:"focus"},
+    {t:"自律安排、列好当日计划", d:"early"}
+  ]},
+  {q:"你更习惯的日程安排方式？", options:[
+    {t:"慢慢来、不赶进度", d:"slow"},
+    {t:"集中火力、快速清任务", d:"sprint"},
+    {t:"随当天状态灵活调整", d:"free"},
+    {t:"按固定流程日复一日", d:"steady"}
+  ]},
+  {q:"热闹社交结束后，你通常？", options:[
+    {t:"靠继续社交延续兴致", d:"social"},
+    {t:"需要独处、把思绪收回来", d:"focus"},
+    {t:"趁早回家、按部就班休息", d:"early"},
+    {t:"慢悠悠瘫着、缓缓劲", d:"slow"}
+  ]},
+  {q:"面对一堆待办事项，你？", options:[
+    {t:"不设死线、做完再说", d:"free"},
+    {t:"排好固定顺序、逐项完成", d:"steady"},
+    {t:"找人搭伙、边聊边推进", d:"social"},
+    {t:"关掉干扰、一头扎进任务", d:"focus"}
+  ]},
+  {q:"你对空闲时间的感受是？", options:[
+    {t:"自律利用、安排提升事项", d:"early"},
+    {t:"空下来就想放松慢下来", d:"slow"},
+    {t:"趁空档多跑几个任务", d:"sprint"},
+    {t:"完全不排、随兴打发", d:"free"}
+  ]},
+  {q:"压力大的时候，你靠什么调节？", options:[
+    {t:"保持规律作息、稳住节奏", d:"steady"},
+    {t:"约朋友出来聚聚解压", d:"social"},
+    {t:"闭门专注一件事转移注意", d:"focus"},
+    {t:"坚持运动、早睡早起自我调整", d:"early"}
+  ]},
+  {q:"你做事情的速度更接近？", options:[
+    {t:"节奏舒缓、细嚼慢咽", d:"slow"},
+    {t:"雷厉风行、求快求效率", d:"sprint"},
+    {t:"看事情轻重、不紧不慢", d:"free"},
+    {t:"按部就班、稳定输出", d:"steady"}
+  ]},
+  {q:"你理想中的作息更像？", options:[
+    {t:"早起早睡、生活规律", d:"social"},
+    {t:"作息固定、安稳不打乱", d:"steady"},
+    {t:"深度投入、忘记时间流逝", d:"focus"},
+    {t:"早起自律、自我管理严格", d:"early"}
+  ]},
+  {q:"你更享受哪种周末？", options:[
+    {t:"睡到自然醒、松弛躺平", d:"slow"},
+    {t:"出门见朋友、热闹一天", d:"social"},
+    {t:"独自钻研爱好、专注沉浸", d:"focus"},
+    {t:"照常起床、把计划做完", d:"early"}
+  ]},
+  {q:"你对计划的依赖度是？", options:[
+    {t:"提前规划、节奏可控", d:"sprint"},
+    {t:"照着惯例、不变应万变", d:"steady"},
+    {t:"有计划最好、没有也行", d:"free"},
+    {t:"需要安静环境才能专注", d:"focus"}
+  ]},
+  {q:"一天里你最需要的是？", options:[
+    {t:"清晨一段清醒的独处时间", d:"early"},
+    {t:"慢下来喘息的松弛时刻", d:"slow"},
+    {t:"能高效冲刺的整块时间", d:"sprint"},
+    {t:"不被安排的自由时段", d:"free"}
+  ]},
+  {q:"既定计划被打乱时，你？", options:[
+    {t:"有点不安、想拉回正轨", d:"steady"},
+    {t:"顺势而为、改道也无妨", d:"social"},
+    {t:"重新集中精力、继续深入", d:"focus"},
+    {t:"重新排计划、尽快恢复自律", d:"early"}
+  ]},
+  {q:"你处理事情的方式更像？", options:[
+    {t:"不慌不忙、量力而行", d:"slow"},
+    {t:"抓重点、短时间出结果", d:"sprint"},
+    {t:"随情况变化、灵活应对", d:"free"},
+    {t:"守着流程、一步步来", d:"steady"}
+  ]},
+  {q:"你的精力消耗最快的场景是？", options:[
+    {t:"频繁应酬、与人周旋", d:"social"},
+    {t:"长时间深度思考和攻坚", d:"focus"},
+    {t:"赶早赶点、紧凑奔波", d:"early"},
+    {t:"一直被催、节奏被带着走", d:"slow"}
+  ]},
+  {q:"你更喜欢的工作状态？", options:[
+    {t:"目标明确、快速闭环", d:"sprint"},
+    {t:"环境稳定、重复熟悉的事", d:"steady"},
+    {t:"和团队协作、沟通往来", d:"social"},
+    {t:"独立钻研、少被打扰", d:"focus"}
+  ]},
+  {q:"你对早睡早起这件事的态度？", options:[
+    {t:"自律践行、很有收获", d:"early"},
+    {t:"做不到、慢节奏更适合我", d:"slow"},
+    {t:"只在冲刺期临时调整", d:"sprint"},
+    {t:"作息随意、怎么舒服怎么来", d:"free"}
+  ]},
+  {q:"你放松自己的方式是？", options:[
+    {t:"按固定方式、规律休闲", d:"steady"},
+    {t:"找朋友聚会、热热闹闹", d:"social"},
+    {t:"沉浸爱好、专注其中", d:"focus"},
+    {t:"晨间散步、开启清爽一天", d:"early"}
+  ]},
+  {q:"你安排时间的风格是？", options:[
+    {t:"不设时限、慢慢来", d:"slow"},
+    {t:"切块管理、提高效率", d:"sprint"},
+    {t:"随机应变、不排死", d:"free"},
+    {t:"固定时段、各就各位", d:"steady"}
+  ]},
+  {q:"你更怕哪种生活节奏？", options:[
+    {t:"被规矩绑死、没有余地", d:"focus"},
+    {t:"太慢太松、提不起劲", d:"early"},
+    {t:"一直高压冲刺、喘不过气", d:"sprint"},
+    {t:"应酬不断、没有独处时间", d:"social"}
+  ]},
+  {q:"你的一天能量曲线更像？", options:[
+    {t:"早上高峰、逐渐回落", d:"early"},
+    {t:"平缓低缓、细水长流", d:"slow"},
+    {t:"间歇爆发、集中释放", d:"sprint"},
+    {t:"忽高忽低、看状态浮动", d:"free"}
+  ]},
+  {q:"独处和合群，你的比例更偏？", options:[
+    {t:"合群为主、喜欢有人陪", d:"social"},
+    {t:"独处为主、需要安静空间", d:"focus"},
+    {t:"日常规律、按惯例生活", d:"steady"},
+    {t:"早起自律、白天多在自我管理", d:"early"}
+  ]},
+  {q:"你做事更看重什么？", options:[
+    {t:"从容不迫、质量优先", d:"slow"},
+    {t:"效率速度、尽快落地", d:"sprint"},
+    {t:"灵活自由、不被框架限", d:"free"},
+    {t:"稳定可靠、不出差错", d:"steady"}
+  ]},
+  {q:"面对 deadline，你的状态？", options:[
+    {t:"提前自律完成、不留尾巴", d:"early"},
+    {t:"压到最后、逼自己一把", d:"sprint"},
+    {t:"边聊边做、靠同伴带动", d:"social"},
+    {t:"专注攻坚、屏蔽外界催", d:"focus"}
+  ]},
+  {q:"你理想中的日常密度？", options:[
+    {t:"清闲舒缓、留白充足", d:"slow"},
+    {t:"紧凑高效、事项排满", d:"sprint"},
+    {t:"疏密自定、随时可变", d:"free"},
+    {t:"均匀平稳、不多不少", d:"steady"}
+  ]},
+  {q:"你恢复精力主要靠什么？", options:[
+    {t:"规律休息、作息复位", d:"early"},
+    {t:"彻底放空、不赶任何事", d:"slow"},
+    {t:"完成任务后的成就感", d:"sprint"},
+    {t:"随心安排、散心解闷", d:"free"}
+  ]},
+  {q:"你对重复性日常事务的态度？", options:[
+    {t:"习以为常、安稳度日", d:"steady"},
+    {t:"边做边和人搭话、不闷", d:"social"},
+    {t:"反复打磨、越钻越深", d:"focus"},
+    {t:"早起把例行事务清掉", d:"early"}
+  ]},
+  {q:"在群体活动里，你通常？", options:[
+    {t:"跟着大部队、热闹参与", d:"social"},
+    {t:"退到角落、保持专注", d:"focus"},
+    {t:"不紧不慢、随大流走", d:"slow"},
+    {t:"按既定安排完成自己部分", d:"steady"}
+  ]},
+  {q:"你更喜欢的环境节奏？", options:[
+    {t:"清爽明快、干脆利落", d:"sprint"},
+    {t:"平和安稳、没有波动", d:"steady"},
+    {t:"人气活跃、往来热闹", d:"social"},
+    {t:"安静专注、不被打扰", d:"focus"}
+  ]},
+  {q:"你安排休息的方式是？", options:[
+    {t:"早起之后把休息排进计划", d:"early"},
+    {t:"慢节奏休养、不设闹钟", d:"slow"},
+    {t:"忙完一阵再集中休一段", d:"sprint"},
+    {t:"想休就休、不定规矩", d:"free"}
+  ]},
+  {q:"你对效率这件事的态度？", options:[
+    {t:"自律安排、提高产出", d:"early"},
+    {t:"效率不是唯一、舒服更重要", d:"slow"},
+    {t:"追求快速高效、少磨叽", d:"sprint"},
+    {t:"效率随缘、不勉强自己", d:"free"}
+  ]},
+  {q:"一天里你最离不开的是？", options:[
+    {t:"稳定规律的日常秩序", d:"steady"},
+    {t:"可以往来的朋友圈子", d:"social"},
+    {t:"能沉浸投入的整块时间", d:"focus"},
+    {t:"晨起的自我管理时间", d:"early"}
+  ]},
+  {q:"你切换状态的速度？", options:[
+    {t:"慢热型、需要缓冲过渡", d:"slow"},
+    {t:"切换很快、说干就干", d:"sprint"},
+    {t:"看状态、慢慢切", d:"free"},
+    {t:"按固定节律、平稳过渡", d:"steady"}
+  ]},
+  {q:"面对一段忙碌期，你的心态？", options:[
+    {t:"主动社交、在人群里找劲", d:"social"},
+    {t:"闭门专注、把事啃下来", d:"focus"},
+    {t:"保持自律、稳步推进", d:"early"},
+    {t:"慢一点也能扛过去", d:"slow"}
+  ]},
+  {q:"你更适合的作息规律是？", options:[
+    {t:"朝九晚五、稳定循环", d:"steady"},
+    {t:"弹性工时、自己说了算", d:"free"},
+    {t:"冲刺忙闲交替、节奏起伏", d:"sprint"},
+    {t:"深夜专注、白天休整", d:"focus"}
+  ]},
+  {q:"你容易被哪种节奏带动起来？", options:[
+    {t:"清晨清爽的晨间氛围", d:"early"},
+    {t:"慢悠悠松弛的午后", d:"slow"},
+    {t:"集体热闹的活跃气氛", d:"social"},
+    {t:"安静不被打断的专注环境", d:"focus"}
+  ]},
+  {q:"你处理日常琐事的节奏？", options:[
+    {t:"批量快做、节省时间", d:"sprint"},
+    {t:"按惯例一件件整理好", d:"steady"},
+    {t:"随手处理、想起来再做", d:"free"},
+    {t:"早起集中把琐事清空", d:"early"}
+  ]},
+  {q:"你理想的一天时间分配？", options:[
+    {t:"留白很多、慢慢过日子", d:"slow"},
+    {t:"任务密集、高效利用", d:"sprint"},
+    {t:"弹性自主、跟着心意走", d:"free"},
+    {t:"作息分明、各时段固定", d:"steady"}
+  ]},
+  {q:"骨子里，你的节奏偏好是？", options:[
+    {t:"热闹外向、在互动里充电", d:"social"},
+    {t:"安静内敛、在独处中蓄力", d:"focus"},
+    {t:"自律严谨、自我要求高", d:"early"},
+    {t:"从容舒缓、不愿被催赶", d:"slow"}
+  ]},
+  {q:"如果生活是一首歌，你希望它？", options:[
+    {t:"明快紧凑、节拍有力", d:"sprint"},
+    {t:"平缓安稳、旋律绵长", d:"steady"},
+    {t:"欢快热闹、众声合唱", d:"social"},
+    {t:"沉静专注、副歌只为自己", d:"focus"}
+  ]}
+];
+
+const PERSONAS = {
+  early:{
+    name:"早起自律型", title:"晨序管理者", avatar:"早",
+    traits:["自律早起","自我管理","计划性强","清爽有干劲"],
+    reason:"你的生活节奏适合早起自律：清晨是你精力最旺的时段，习惯把一天规划清楚、按计划推进。规律的作息和自我管理会让你感到踏实有掌控感，早起安排好一天，你整个人都更有条理。",
+    scenes:["晨间清醒的独处时段","需要自我管理的日常节奏","按计划逐项完成的任务","清爽明快的生活环境"],
+    careers:["自律规划类方向","早起高效型岗位","自我驱动的长期角色"],
+    hidden:"你的隐藏优势是「自律与秩序感」——你能管住自己、按节奏把事做完，这种早起自律带来的掌控感，是你稳定产出的底气。",
+    egg:"彩蛋：早上把最难的事做完，你一整天都会很轻松。",
+    quote:"“一天的成色，从清晨开始定调。”",
+    banner:"linear-gradient(160deg,#7aa8c9,#4f7d9a)"
+  },
+  slow:{
+    name:"慢热松弛型", title:"从容度日者", avatar:"慢",
+    traits:["节奏舒缓","慢热从容","松弛不迫","治愈内耗"],
+    reason:"你的生活节奏偏慢热松弛：做事不紧不慢，不爱被催赶，需要留白和缓冲来回充能。慢慢来、细嚼慢咽的方式最让你舒服，慢节奏下你反而把情绪和生活打理得很稳。",
+    scenes:["节奏舒缓、不赶进度的日常","可独处放空的休息时间","低压力、少内耗的环境","从容细致的任务场景"],
+    careers:["细致舒缓类方向","慢节奏稳定型岗位","从容自持的生活角色"],
+    hidden:"你的隐藏优势是「淡定与自洽」——你不被外界节奏带乱，慢半拍的从容让你心态稳、不容易焦虑和内耗。",
+    egg:"彩蛋：别人赶时间的时候，你反而想先喝杯茶。",
+    quote:"“慢一点没关系，我有自己的时间表。”",
+    banner:"linear-gradient(160deg,#8ab8a8,#578a76)"
+  },
+  sprint:{
+    name:"高效冲刺型", title:"闭环执行者", avatar:"冲",
+    traits:["高效快速","爆发力强","目标明确","短频闭环"],
+    reason:"你的生活节奏适合高效冲刺：精力呈间歇爆发状，喜欢抓重点、短时间出结果，靠目标和deadline带动状态。集中火力快速清任务的方式最能激发你的效率，忙而不乱。",
+    scenes:["目标明确的攻坚任务","需要快速闭环的项目","忙闲交替的节奏环境","短频高效的工作场景"],
+    careers:["执行攻坚类方向","高效产出型岗位","目标导向的行动角色"],
+    hidden:"你的隐藏优势是「爆发力与效率」——你能在短时间内集中精力突破重点，这种冲刺能力让你在关键节点很能打。",
+    egg:"彩蛋：临近 deadline 的压迫感，反而能逼出你的效率。",
+    quote:"“要么不做，要么一口气把它做完。”",
+    banner:"linear-gradient(160deg,#d98a5f,#a85a38)"
+  },
+  free:{
+    name:"随性自由型", title:"自在节奏者", avatar:"随",
+    traits:["随性灵活","不被计划绑住","弹性自主","松弛自在"],
+    reason:"你的生活节奏属于随性自由：不爱被固定计划和规矩绑死，习惯按当天状态灵活调整，作息和安排都留有余地。弹性自主的方式让你活得舒展，不被流程框住反而更有状态。",
+    scenes:["可自由安排的时间节奏","不设死线的弹性任务","随状态切换的生活环境","尊重自主的关系模式"],
+    careers:["自主灵活类方向","弹性自由型岗位","不被规则束缚的角色"],
+    hidden:"你的隐藏优势是「灵活与松弛」——你不钻牛角尖、能随环境调整节奏，这种不被定义的自由感让你始终保持舒展。",
+    egg:"彩蛋：计划写得越满，你越想临时改道。",
+    quote:"“我的节奏自己定，走到哪算哪。”",
+    banner:"linear-gradient(160deg,#b8a86a,#7d7038)"
+  },
+  steady:{
+    name:"规律安稳型", title:"日常守护者", avatar:"稳",
+    traits:["规律平稳","按部就班","踏实可靠","日复一日"],
+    reason:"你的生活节奏适合规律安稳：偏好固定流程和稳定作息，喜欢熟悉重复的日常秩序。按惯例一步步来、不多不少的节奏让你安心，平稳持续的生活是你最舒服的状态。",
+    scenes:["可重复熟悉的日常流程","稳定不变的生活环境","按部就班的任务安排","平和安稳的相处节奏"],
+    careers:["稳定执行类方向","规律流程型岗位","踏实可靠的长期角色"],
+    hidden:"你的隐藏优势是「稳定与持久力」——你能守住规律、长期坚持，这种日复一日的安稳秩序，会慢慢积累成别人羡慕的生活底气。",
+    egg:"彩蛋：日子有点小变动，你会先想怎么把它拉回正轨。",
+    quote:"“安稳的日常，本身就是一种本事。”",
+    banner:"linear-gradient(160deg,#6f9e94,#427368)"
+  },
+  social:{
+    name:"社交热闹型", title:"人气活跃者", avatar:"闹",
+    traits:["外向合群","喜欢往来","热闹充电","活跃带动"],
+    reason:"你的生活节奏偏社交热闹：习惯在人群和互动里充电，喜欢结伴、聚会和往来沟通。热闹活跃的环境会带动你的状态，和朋友在一起、边聊边推进，你反而更有干劲。",
+    scenes:["需要对外沟通的社交场景","群体协作的团队氛围","热闹有人气的生活环境","结伴同行的相处方式"],
+    careers:["社交联络类方向","对外沟通型岗位","活跃带动的连接角色"],
+    hidden:"你的隐藏优势是「合群与感染力」——你能在人群里自然带动气氛，靠互动和分享获得能量，这种活跃热情是你的节奏引擎。",
+    egg:"彩蛋：独处久了，你就想约人出来聚一聚。",
+    quote:"“有人一起热闹，日子才带劲。”",
+    banner:"linear-gradient(160deg,#c98fb0,#8a6286)"
+  },
+  focus:{
+    name:"深度专注型", title:"沉浸钻研者", avatar:"专",
+    traits:["安静内敛","深度投入","独处蓄力","专注钻研"],
+    reason:"你的生活节奏适合深度专注：需要安静不被打扰的整块时间，习惯闭门钻研、沉浸投入。独处时你能恢复精力、想清问题，专注深入的节奏让你把一件事做到透彻，内心也更安定。",
+    scenes:["可独立专注的工作空间","需要深度思考的研究场景","少被打扰的安静环境","闭门攻坚的任务模式"],
+    careers:["独立研究类方向","深度专注型岗位","冷静钻研的判断角色"],
+    hidden:"你的隐藏优势是「专注与定力」——你能屏蔽干扰、长时间投入一件事，这种深度专注的定力，在需要钻研和攻坚时非常难得。",
+    egg:"彩蛋：真正沉浸进去时，外界的催对你影响不大。",
+    quote:"“安静下来，我才能钻进事情最里面。”",
+    banner:"linear-gradient(160deg,#6f7d9a,#46536f)"
+  }
+};
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $(name).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function startQuiz(){ current=0; answers=new Array(QUESTIONS.length).fill(null); showView("quiz"); renderQ(false); }
+function renderQ(animate=true){
+  const q=QUESTIONS[current];
+  $("stepText").textContent=(current+1)+" / "+QUESTIONS.length;
+  $("barFill").style.width=(current/QUESTIONS.length*100)+"%";
+  $("qIndex").textContent="第 "+(current+1)+" 题";
+  $("qTitle").textContent=q.q;
+  const box=$("opts"); box.innerHTML="";
+  const letters=["A","B","C","D"];
+  q.options.forEach((op,i)=>{
+    const div=document.createElement("div");
+    div.className="opt"+(answers[current]===i?" selected":"");
+    div.innerHTML=`<div class="badge">${letters[i]}</div><div class="txt">${op.t}</div>`;
+    div.onclick=()=>selectOption(i);
+    box.appendChild(div);
+  });
+  $("btnNext").textContent=current===QUESTIONS.length-1?"查看结果":"下一题";
+  $("btnBack").style.visibility=current===0?"hidden":"visible";
+  if(animate){const card=$("qCard");card.classList.remove("enter");void card.offsetWidth;card.classList.add("enter");}
+}
+function selectOption(i){ answers[current]=i; [...$("opts").children].forEach((el,idx)=>el.classList.toggle("selected",idx===i)); }
+function nextQ(){
+  if(answers[current]===null){ $("qCard").animate([{transform:"translateX(0)"},{transform:"translateX(-8px)"},{transform:"translateX(8px)"},{transform:"translateX(0)"}],{duration:300}); return; }
+  if(current<QUESTIONS.length-1){current++;renderQ();}else{finish();}
+}
+function prevQ(){ if(current>0){current--;renderQ();} }
+
+function calcScores(){
+  const scores={}; Object.keys(DIMS).forEach(k=>scores[k]=0);
+  answers.forEach((ans,qi)=>{ if(ans===null)return; scores[QUESTIONS[qi].options[ans].d]+=3; });
+  return scores;
+}
+function pickPersona(scores){ const order=Object.keys(PERSONAS);let best=order[0]; order.forEach(k=>{if(scores[k]>scores[best])best=k;}); return best; }
+function finish(){ const scores=calcScores(); renderResult(pickPersona(scores),scores); showView("result"); }
+function renderResult(key,scores){
+  const p=PERSONAS[key]; const max=Math.max(1,...Object.values(scores));
+  const bars=Object.keys(DIMS).map(k=>{const w=Math.round(scores[k]/max*100);return `<div class="bar-row"><div class="bl">${DIMS[k].label}</div><div class="bt"><i style="width:${w}%"></i></div><div class="bv">${scores[k]}</div></div>`;}).join("");
+  $("resultCard").innerHTML=`
+    <div class="result-banner" style="background:${p.banner}">
+      <div class="r-avatar">${p.avatar}</div>
+      <div class="r-kicker">你 适 合 的 生 活 节 奏</div>
+      <div class="r-name">${p.name}</div>
+      <div class="r-cat">${p.title} · 与你高度契合</div>
+    </div>
+    <div class="r-quote">${p.quote}</div>
+    <div class="r-body">
+      <div class="r-block"><h3>节奏画像</h3><div class="trait-list">${p.traits.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>适配理由</h3><p>${p.reason}</p></div>
+      <div class="r-block"><h3>适合的生活方式</h3><div class="trait-list">${p.scenes.map(t=>`<span>${t}</span>`).join("")}</div></div>
+      <div class="r-block"><h3>日常节奏参考</h3><div class="trait-list">${p.careers.map(t=>`<span>${t}</span>`).join("")}</div><p class="r-note">* 节奏类型仅为趣味生活参考，不构成健康或职业建议。</p></div>
+      <div class="r-block"><h3>隐藏优势</h3><p>${p.hidden}</p></div>
+      <div class="r-block"><h3>趣味彩蛋</h3><div class="egg">${p.egg}</div></div>
+      <div class="r-block"><h3>你的七维画像</h3><div class="bars">${bars}</div></div>
+    </div>`;
+}
+function restart(){ showView("home"); }
+if(QUESTIONS.length!==40) console.warn("题目数量为 "+QUESTIONS.length+"，预期 40");
+</script>
+</body>
+</html>
